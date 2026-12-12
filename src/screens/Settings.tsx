@@ -56,7 +56,7 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><Icon name="download" /></span>
           <div className="flex-1">
             <h2 className="font-semibold">Install Oras on your phone</h2>
-            <p className="text-sm text-stone-500 dark:text-neutral-400">Opens like an app from your home screen and works offline.</p>
+            <p className="text-sm text-stone-600 dark:text-neutral-400">Opens like an app from your home screen and works offline.</p>
           </div>
         </div>
         <InstallGuide />
@@ -76,7 +76,7 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-600 dark:bg-sky-950/40"><Icon name="cloud" /></span>
           <div className="flex-1">
             <h2 className="font-semibold">Backup</h2>
-            <p className="text-sm text-stone-500 dark:text-neutral-400">
+            <p className="text-sm text-stone-600 dark:text-neutral-400">
               {meta.lastBackupAt ? `Last backup ${prettyDate(localDate(new Date(meta.lastBackupAt)))}` : 'No backup yet'} · {dayCount} days logged.
               Save the file to Google Drive or Messenger so you can restore it on any device.
             </p>
@@ -96,7 +96,7 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200"><Icon name="shield" /></span>
           <div className="flex-1">
             <h2 className="font-semibold">Keep data safe on this device</h2>
-            <p className="text-sm text-stone-500 dark:text-neutral-400">
+            <p className="text-sm text-stone-600 dark:text-neutral-400">
               {persisted ? 'Protected: your browser won’t clear this data to free up space.' : 'Ask the browser not to clear your data when storage runs low.'}
             </p>
           </div>
@@ -104,9 +104,9 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
         {!persisted && <Button className="w-full" onClick={async () => setPersisted(await requestPersistentStorage())}>Protect my data</Button>}
       </Card>
 
-      <div className="flex items-center justify-between px-2 text-xs text-stone-400">
+      <div className="flex items-center justify-between px-2 text-xs text-stone-600 dark:text-neutral-400">
         <span>Oras v{APP_VERSION} · data stays on this device</span>
-        <button className="font-semibold text-red-500" onClick={async () => {
+        <button className="font-semibold text-red-700 dark:text-red-400" onClick={async () => {
           if (confirm('Erase all your data on this device? Make a backup first — this cannot be undone.')) await wipeAll()
         }}>Erase data</button>
       </div>
@@ -128,8 +128,8 @@ function Row({ icon, title, sub, onClick }: { icon: string; title: string; sub: 
   return (
     <button onClick={onClick} className="flex w-full items-center gap-3 border-b border-stone-100 p-4 text-left last:border-0 hover:bg-stone-50 dark:border-neutral-800 dark:hover:bg-neutral-800/50">
       <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-stone-100 text-stone-600 dark:bg-neutral-800 dark:text-neutral-300"><Icon name={icon} /></span>
-      <span className="min-w-0 flex-1"><b className="block truncate font-semibold">{title}</b><span className="block truncate text-sm text-stone-500 dark:text-neutral-400">{sub}</span></span>
-      <Icon name="chev" className="size-4 text-stone-400" />
+      <span className="min-w-0 flex-1"><b className="block truncate font-semibold">{title}</b><span className="block truncate text-sm text-stone-600 dark:text-neutral-400">{sub}</span></span>
+      <Icon name="chev" className="size-4 text-stone-500 dark:text-neutral-400" />
     </button>
   )
 }

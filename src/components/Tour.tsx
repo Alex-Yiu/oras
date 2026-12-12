@@ -132,7 +132,7 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
 
         <div className="mt-5 flex items-center gap-2">
           {!last && (
-            <button onClick={onClose} className="mr-auto rounded-xl px-1 py-2 text-[14px] font-semibold whitespace-nowrap text-stone-500 hover:text-ink dark:text-neutral-400 dark:hover:text-white">
+            <button onClick={onClose} className="mr-auto rounded-xl px-1 py-2 text-[14px] font-semibold whitespace-nowrap text-stone-600 hover:text-ink dark:text-neutral-400 dark:hover:text-white">
               Skip
             </button>
           )}

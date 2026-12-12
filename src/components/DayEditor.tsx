@@ -60,7 +60,7 @@ export function DayEditor({ date, profile, onClose, allowDate = false }: {
       <div className="space-y-5">
         {allowDate
           ? <DateField label="Date" value={draft.date} onChange={changeDate} workdays={profile.schedule.workdays} marks={allDays ? buildMarks(allDays, profile) : undefined} />
-          : <p className="-mt-2 text-sm text-stone-500 dark:text-neutral-400">{prettyDate(draft.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>}
+          : <p className="-mt-2 text-sm text-stone-600 dark:text-neutral-400">{prettyDate(draft.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>}
 
         <Segmented<DayStatus> value={draft.status} onChange={(status) => setDraft({ ...draft, status })}
           options={(['normal', 'half-day', 'absent', 'holiday', 'suspended'] as DayStatus[]).map((v) => ({ value: v, label: STATUS_LABEL[v] }))} />
@@ -79,8 +79,8 @@ export function DayEditor({ date, profile, onClose, allowDate = false }: {
                     const key = `${k}${io}` as (typeof timeKeys)[number]
                     return (
                       <div key={io} className="relative min-w-0 overflow-hidden rounded-2xl">
-                        <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-400">Time {io.toLowerCase()}</span>
-                        <Input type="time" className="pt-4" value={toHHMM(draft[key])}
+                        <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-600 dark:text-neutral-400">Time {io.toLowerCase()}</span>
+                        <Input type="time" className="pt-4" value={toHHMM(draft[key])} aria-label={`${k === 'am' ? 'Morning' : 'Afternoon'} time ${io.toLowerCase()}`}
                           onChange={(e) => setDraft({ ...draft, [key]: fromHHMM(e.target.value) })} />
                       </div>
                     )
@@ -113,7 +113,7 @@ export function DayEditor({ date, profile, onClose, allowDate = false }: {
             {result.extraMinutes > 0 && <span className="num block text-xs text-brand-700/80 dark:text-brand-200/80">includes {formatShort(result.extraMinutes)} overtime</span>}
           </span>
         </div>
-        {timesChanged && <p className="-mt-2 text-xs text-stone-500">Changed times are marked as edited on screen and on your DTR.</p>}
+        {timesChanged && <p className="-mt-2 text-xs text-stone-600 dark:text-neutral-400">Changed times are marked as edited on screen and on your DTR.</p>}
 
         <div className="flex gap-2">
           {original && <Button variant="danger" onClick={remove} aria-label="Delete day"><Icon name="trash" className="size-4" /></Button>}

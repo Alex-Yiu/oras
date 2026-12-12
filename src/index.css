@@ -11,8 +11,8 @@
   --color-brand-200: oklch(88% 0.08 170);
   --color-brand-400: oklch(72% 0.13 170);
   --color-brand-500: oklch(63% 0.13 170);
-  --color-brand-600: oklch(54% 0.12 172);
-  --color-brand-700: oklch(46% 0.1 174);
+  --color-brand-600: oklch(51% 0.115 172);
+  --color-brand-700: oklch(44% 0.095 174);
   --color-brand-900: oklch(30% 0.06 176);
   --color-ink: oklch(23% 0.015 250);
 }

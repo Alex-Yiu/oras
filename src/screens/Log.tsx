@@ -37,7 +37,7 @@ export function Log({ profile, days }: { profile: Profile; days: Day[] }) {
       <header className="flex items-end justify-between px-1 pt-2">
         <div>
           <h1 className="text-[28px] font-bold tracking-tight">Log</h1>
-          <p className="num text-sm text-stone-500 dark:text-neutral-400">{formatMinutes(monthTotal)} this month</p>
+          <p className="num text-sm text-stone-600 dark:text-neutral-400">{formatMinutes(monthTotal)} this month</p>
         </div>
         <Button variant="primary" className="min-h-10 rounded-full pr-4 pl-3" onClick={() => setEditing({ date: today, add: true })}>
           <Icon name="plus" className="size-4" /> Add day
@@ -51,12 +51,12 @@ export function Log({ profile, days }: { profile: Profile; days: Day[] }) {
         <Card className="rise px-3! sm:px-5!">
           <Calendar size="lg" value={null} month={month} onMonthChange={setMonth} onChange={(d) => setEditing({ date: d })}
             marks={buildMarks(days, profile)} workdays={profile.schedule.workdays} />
-          <p className="mt-3 text-center text-xs text-stone-400">Tap a day to view or edit it. Swipe to change months.</p>
+          <p className="mt-3 text-center text-xs text-stone-500 dark:text-neutral-400">Tap a day to view or edit it. Swipe to change months.</p>
         </Card>
       ) : <MonthPicker month={month} onChange={setMonth} />}
 
       {view === 'calendar' ? null : rows.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-stone-200 p-10 text-center text-stone-500 dark:border-neutral-800">
+        <div className="rounded-3xl border-2 border-dashed border-stone-200 p-10 text-center text-stone-600 dark:border-neutral-800 dark:text-neutral-400">
           Nothing logged this month.
         </div>
       ) : (
@@ -72,16 +72,16 @@ export function Log({ profile, days }: { profile: Profile; days: Day[] }) {
                 <button onClick={() => setEditing({ date })} className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition hover:bg-stone-50 dark:hover:bg-neutral-800/50">
                   <span className={cx('grid size-12 shrink-0 place-items-center rounded-2xl text-center leading-none',
                     date === today ? 'bg-brand-600 text-white' : 'bg-stone-100 dark:bg-neutral-800')}>
-                    <span><span className="num block text-lg font-bold">{dt}</span><span className="block text-[10px] font-semibold uppercase opacity-70">{WD[weekday(date)]}</span></span>
+                    <span><span className="num block text-lg font-bold">{dt}</span><span className="block text-[10px] font-semibold uppercase">{WD[weekday(date)]}</span></span>
                   </span>
                   <span className="min-w-0 flex-1">
                     {!d ? (
-                      <span className="text-[15px] text-stone-400">No entry · tap to add</span>
+                      <span className="text-[15px] text-stone-500 dark:text-neutral-400">No entry · tap to add</span>
                     ) : zero ? (
                       <span className="text-[15px] font-medium">{STATUS_LABEL[d.status]}</span>
                     ) : (
                       <span className="num block truncate text-[15px] font-medium">
-                        {[span(d.amIn, d.amOut), span(d.pmIn, d.pmOut)].filter(Boolean).join('  ·  ') || <span className="font-normal text-stone-400">No times yet</span>}
+                        {[span(d.amIn, d.amOut), span(d.pmIn, d.pmOut)].filter(Boolean).join('  ·  ') || <span className="font-normal text-stone-500 dark:text-neutral-400">No times yet</span>}
                       </span>
                     )}
                     <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px]">
@@ -90,10 +90,10 @@ export function Log({ profile, days }: { profile: Profile; days: Day[] }) {
                       {d?.edited && <Badge><Icon name="pencil" className="size-3" />Edited</Badge>}
                       {inProgress && <Badge live><span className="pulse-dot size-1.5 rounded-full bg-brand-500" />In progress</Badge>}
                       {r && r.flags.length > 0 && !inProgress && <Badge warn><Icon name="alert" className="size-3" />Needs fix</Badge>}
-                      {d?.note && <span className="truncate text-stone-500">{d.note}</span>}
+                      {d?.note && <span className="truncate text-stone-600 dark:text-neutral-400">{d.note}</span>}
                     </span>
                   </span>
-                  <span className={cx('num shrink-0 text-[15px] font-semibold', (!r || r.minutes === 0) && 'text-stone-300 dark:text-neutral-600')}>
+                  <span className={cx('num shrink-0 text-[15px] font-semibold', (!r || r.minutes === 0) && 'font-medium text-stone-500 dark:text-neutral-400')}>
                     {r ? formatMinutes(r.minutes).replace(' m', 'm').replace(' h', 'h') : ''}
                   </span>
                 </button>

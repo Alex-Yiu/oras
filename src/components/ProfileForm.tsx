@@ -48,7 +48,7 @@ export function HoursFields({ p, set }: { p: Profile; set: (p: Profile) => void 
             onChange={(e) => set({ ...p, requiredMinutes: Math.max(0, Number(e.target.value)) * 60 })} />
           {[300, 486, 600].map((h) => (
             <button key={h} type="button" onClick={() => set({ ...p, requiredMinutes: h * 60 })}
-              className={cx('shrink-0 rounded-2xl px-3 text-sm font-semibold transition', p.requiredMinutes === h * 60 ? 'bg-brand-600 text-white' : 'bg-stone-100 text-stone-500 dark:bg-neutral-800')}>{h}</button>
+              className={cx('shrink-0 rounded-2xl px-3 text-sm font-semibold transition', p.requiredMinutes === h * 60 ? 'bg-brand-600 text-white' : 'bg-stone-100 text-stone-600 dark:bg-neutral-800 dark:text-neutral-300')}>{h}</button>
           ))}
         </div>
       </Field>
@@ -59,18 +59,18 @@ export function HoursFields({ p, set }: { p: Profile; set: (p: Profile) => void 
         <div className="space-y-2 rounded-2xl bg-stone-100 p-3 dark:bg-neutral-800">
           {(['am', 'pm'] as const).map((k) => (
             <div key={k}>
-              <span className="mb-1 block text-[12px] font-semibold text-stone-500 dark:text-neutral-400">{k === 'am' ? 'Morning' : 'Afternoon'}</span>
+              <span className="mb-1 block text-[12px] font-semibold text-stone-600 dark:text-neutral-400">{k === 'am' ? 'Morning' : 'Afternoon'}</span>
               <div className="grid grid-cols-2 gap-2">
                 {(['Start', 'End'] as const).map((se) => (
                   <div key={se} className="relative min-w-0 overflow-hidden rounded-2xl">
-                    <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-400">{se === 'Start' ? 'From' : 'To'}</span>
+                    <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-600 dark:text-neutral-400">{se === 'Start' ? 'From' : 'To'}</span>
                     <Input type="time" className="bg-white! pt-4 dark:bg-neutral-900!" value={toHHMM(s[`${k}${se}`])} onChange={time(`${k}${se}`)} aria-label={`${k === 'am' ? 'Morning' : 'Afternoon'} ${se === 'Start' ? 'from' : 'to'}`} />
                   </div>
                 ))}
               </div>
             </div>
           ))}
-          <p className="pt-1 text-xs text-stone-500 dark:text-neutral-400">A full day is worth <b className="num">{formatMinutes(scheduledDayMinutes(s))}</b>. Lunch is never counted.</p>
+          <p className="pt-1 text-xs text-stone-600 dark:text-neutral-400">A full day is worth <b className="num">{formatMinutes(scheduledDayMinutes(s))}</b>. Lunch is never counted.</p>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export function HoursFields({ p, set }: { p: Profile; set: (p: Profile) => void 
           {WEEK.map((d, i) => (
             <button key={i} type="button" onClick={() => toggleDay(i)} aria-pressed={s.workdays.includes(i)} aria-label={WEEK_FULL[i]}
               className={cx('size-11 flex-1 rounded-2xl text-sm font-semibold transition',
-                s.workdays.includes(i) ? 'bg-brand-600 text-white' : 'bg-stone-100 text-stone-500 dark:bg-neutral-800')}>
+                s.workdays.includes(i) ? 'bg-brand-600 text-white' : 'bg-stone-100 text-stone-600 dark:bg-neutral-800 dark:text-neutral-300')}>
               {d}
             </button>
           ))}

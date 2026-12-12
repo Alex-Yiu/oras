@@ -51,7 +51,7 @@ function OpenInSafari({ inApp, compact }: { inApp: boolean; compact?: boolean })
                   {copied === 'yes' ? 'Copied!' : 'Copy link'}
                 </button>
               </span>
-              {copied === 'failed' && <span className="mt-1 block text-xs text-stone-500">Couldn't copy here. Press and hold the link above to copy it.</span>}
+              {copied === 'failed' && <span className="mt-1 block text-xs text-stone-600 dark:text-neutral-400">Couldn't copy here. Press and hold the link above to copy it.</span>}
             </span>
           </li>
         </ol>
@@ -103,7 +103,7 @@ export function InstallGuide({ compact }: { compact?: boolean }) {
         </Button>
       )}
       <div>
-        {canPrompt && <p className="mb-2 text-xs font-semibold text-stone-400 uppercase">Or do it yourself</p>}
+        {canPrompt && <p className="mb-2 text-xs font-semibold text-stone-500 uppercase dark:text-neutral-400">Or do it yourself</p>}
         <ol className="space-y-2.5">
           {steps.map((s, i) => (
             <li key={i} className="flex gap-3 text-[14px] leading-relaxed text-stone-600 dark:text-neutral-300">
@@ -114,7 +114,7 @@ export function InstallGuide({ compact }: { compact?: boolean }) {
         </ol>
       </div>
       {!compact && (
-        <p className="text-xs text-stone-500 dark:text-neutral-400">
+        <p className="text-xs text-stone-600 dark:text-neutral-400">
           Installed, Oras opens like a normal app and works without internet or load.
         </p>
       )}

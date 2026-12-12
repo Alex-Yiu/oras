@@ -20,7 +20,7 @@ export function Onboarding() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 [&_input]:bg-white [&_textarea]:bg-white [&_button[aria-expanded]]:bg-white dark:[&_input]:bg-neutral-900 dark:[&_button[aria-expanded]]:bg-neutral-900 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <main className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 [&_input]:bg-white [&_textarea]:bg-white [&_button[aria-expanded]]:bg-white dark:[&_input]:bg-neutral-900 dark:[&_button[aria-expanded]]:bg-neutral-900 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       {step > 0 && (
         <div className="mb-8 flex items-center gap-3">
           <button onClick={() => setStep(step - 1)} className="grid size-10 place-items-center rounded-full bg-white shadow-sm dark:bg-neutral-900" aria-label="Back">
@@ -46,7 +46,7 @@ export function Onboarding() {
               ].map(([icon, t, d]) => (
                 <li key={t} className="flex gap-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200"><Icon name={icon} /></span>
-                  <span><b className="block font-semibold">{t}</b><span className="text-sm text-stone-500 dark:text-neutral-400">{d}</span></span>
+                  <span><b className="block font-semibold">{t}</b><span className="text-sm text-stone-600 dark:text-neutral-400">{d}</span></span>
                 </li>
               ))}
             </ul>
@@ -62,8 +62,8 @@ export function Onboarding() {
 
       {step === 1 && (
         <div className="rise flex flex-1 flex-col">
-          <h2 className="text-2xl font-bold tracking-tight">About you</h2>
-          <p className="mt-1 mb-6 text-stone-500 dark:text-neutral-400">This goes on the header of your DTR.</p>
+          <h1 className="text-2xl font-bold tracking-tight">About you</h1>
+          <p className="mt-1 mb-6 text-stone-600 dark:text-neutral-400">This goes on the header of your DTR.</p>
           <div className="flex-1"><AboutFields p={p} set={setP} /></div>
           <Button variant="primary" className="mt-8 min-h-14 text-base" disabled={!p.name.trim()} onClick={() => setStep(2)}>Continue</Button>
         </div>
@@ -71,12 +71,12 @@ export function Onboarding() {
 
       {step === 2 && (
         <div className="rise flex flex-1 flex-col">
-          <h2 className="text-2xl font-bold tracking-tight">Your hours</h2>
-          <p className="mt-1 mb-6 text-stone-500 dark:text-neutral-400">You can change these anytime in Settings.</p>
+          <h1 className="text-2xl font-bold tracking-tight">Your hours</h1>
+          <p className="mt-1 mb-6 text-stone-600 dark:text-neutral-400">You can change these anytime in Settings.</p>
           <div className="flex-1"><HoursFields p={p} set={setP} /></div>
           <Button variant="primary" className="mt-8 min-h-14 text-base" disabled={p.requiredMinutes <= 0 || !p.startDate} onClick={finish}>Start tracking</Button>
         </div>
       )}
-    </div>
+    </main>
   )
 }

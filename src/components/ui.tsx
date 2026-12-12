@@ -37,7 +37,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
     <label className="block">
       <span className="mb-1.5 block text-[13px] font-medium text-stone-600 dark:text-neutral-400">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-stone-500 dark:text-neutral-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-stone-600 dark:text-neutral-400">{hint}</span>}
     </label>
   )
 }
@@ -66,7 +66,7 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
           onClick={() => onChange(o.value)}
           className={cx(
             'min-h-9 flex-auto whitespace-nowrap rounded-xl px-3 text-[13px] font-semibold transition',
-            value === o.value ? 'bg-white text-ink shadow-sm dark:bg-neutral-950 dark:text-white' : 'text-stone-500 hover:text-ink dark:text-neutral-400',
+            value === o.value ? 'bg-white text-ink shadow-sm dark:bg-neutral-950 dark:text-white' : 'text-stone-600 hover:text-ink dark:text-neutral-400',
           )}
         >
           {o.label}
@@ -81,7 +81,7 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-start gap-3 text-left">
       <span className="flex-1">
         <span className="block text-[15px] font-medium">{label}</span>
-        {hint && <span className="mt-0.5 block text-[13px] text-stone-500 dark:text-neutral-400">{hint}</span>}
+        {hint && <span className="mt-0.5 block text-[13px] text-stone-600 dark:text-neutral-400">{hint}</span>}
       </span>
       <span className={cx('mt-0.5 inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition', checked ? 'bg-brand-600' : 'bg-stone-300 dark:bg-neutral-700')}>
         <span className={cx('size-6 rounded-full bg-white shadow transition', checked && 'translate-x-5')} />
@@ -106,7 +106,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-stone-200 sm:hidden dark:bg-neutral-700" />
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-          <button onClick={onClose} className="grid size-9 place-items-center rounded-full bg-stone-100 text-stone-500 hover:text-ink dark:bg-neutral-800" aria-label="Close">
+          <button onClick={onClose} className="grid size-9 place-items-center rounded-full bg-stone-100 text-stone-600 hover:text-ink dark:bg-neutral-800 dark:text-neutral-400" aria-label="Close">
             <Icon name="x" className="size-4" />
           </button>
         </div>

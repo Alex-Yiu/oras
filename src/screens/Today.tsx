@@ -88,7 +88,7 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
     <div className="space-y-4">
       <header className="rise flex items-start gap-3 px-1 pt-2">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-stone-500 dark:text-neutral-400">{prettyDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+          <p className="text-sm font-medium text-stone-600 dark:text-neutral-400">{prettyDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
           <h1 className="text-[28px] font-bold tracking-tight">{greeting(now)}, {profile.name.split(' ')[0]}</h1>
         </div>
         <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -111,7 +111,7 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
               {next == null && exists ? 'Done for today' : isWorkday ? 'Off the clock' : 'Make-up day · hours count'}
             </span>
           )}
-          <span className="num text-right text-sm text-stone-500 dark:text-neutral-400">Today <b className="text-ink dark:text-white">{formatMinutes(liveMinutes)}</b>
+          <span className="num text-right text-sm text-stone-600 dark:text-neutral-400">Today <b className="text-ink dark:text-white">{formatMinutes(liveMinutes)}</b>
             {result.extraMinutes > 0 && <span className="block text-xs text-brand-700 dark:text-brand-400">+{formatShort(result.extraMinutes)} overtime</span>}</span>
         </div>
 
@@ -119,20 +119,20 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
           <button data-tour="clock" onClick={() => tap(next)}
             className="group relative mb-4 flex min-h-24 w-full items-center justify-between overflow-hidden rounded-[22px] bg-brand-600 px-6 text-left text-white shadow-lg shadow-brand-600/25 transition active:scale-[0.985] hover:bg-brand-700">
             <span>
-              <span className="block text-[13px] font-medium text-white/75">{next.startsWith('am') ? 'Morning' : 'Afternoon'}</span>
+              <span className="block text-[13px] font-medium text-white">{next.startsWith('am') ? 'Morning' : 'Afternoon'}</span>
               <span className="block text-2xl font-bold tracking-tight">{SLOT_LABEL[next]}</span>
             </span>
-            <span className="num text-3xl font-semibold tracking-tight">{formatTime(now).replace(/ (AM|PM)/, '')}<span className="ml-1 text-base font-medium text-white/75">{now < 720 ? 'AM' : 'PM'}</span></span>
+            <span className="num text-3xl font-semibold tracking-tight">{formatTime(now).replace(/ (AM|PM)/, '')}<span className="ml-1 text-base font-medium text-white">{now < 720 ? 'AM' : 'PM'}</span></span>
           </button>
         )}
 
         <div className="grid grid-cols-2 gap-2" data-tour="sessions">
           {(['am', 'pm'] as const).map((k) => (
             <button key={k} onClick={() => setEditing(today)} className="rounded-2xl bg-stone-50 p-3 text-left transition hover:bg-stone-100 dark:bg-neutral-800/60 dark:hover:bg-neutral-800">
-              <span className="block text-[12px] font-semibold tracking-wide text-stone-400 uppercase">{k === 'am' ? 'Morning' : 'Afternoon'}</span>
+              <span className="block text-[12px] font-semibold tracking-wide text-stone-500 uppercase dark:text-neutral-400">{k === 'am' ? 'Morning' : 'Afternoon'}</span>
               <span className="num mt-1 block text-[15px] font-medium">
-                {day[`${k}In`] == null && day[`${k}Out`] == null ? <span className="text-stone-400">—</span> : (
-                  <>{formatTime(day[`${k}In`]) || '?'} <span className="text-stone-400">→</span> {formatTime(day[`${k}Out`]) || <span className="text-stone-400">…</span>}</>
+                {day[`${k}In`] == null && day[`${k}Out`] == null ? <span className="text-stone-500 dark:text-neutral-400">—</span> : (
+                  <>{formatTime(day[`${k}In`]) || '?'} <span className="text-stone-500 dark:text-neutral-400">→</span> {formatTime(day[`${k}Out`]) || <span className="text-stone-500 dark:text-neutral-400">…</span>}</>
                 )}
               </span>
             </button>
@@ -143,7 +143,7 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
           {(['half-day', 'absent', 'holiday', 'suspended'] as DayStatus[]).map((s) => (
             <button key={s} onClick={() => setStatus(s)}
               className={cx('rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap ring-1 transition',
-                day.status === s ? 'bg-ink text-white ring-ink dark:bg-white dark:text-neutral-900 dark:ring-white' : 'text-stone-500 ring-stone-200 hover:bg-stone-50 dark:text-neutral-400 dark:ring-neutral-700 dark:hover:bg-neutral-800')}>
+                day.status === s ? 'bg-ink text-white ring-ink dark:bg-white dark:text-neutral-900 dark:ring-white' : 'text-stone-600 ring-stone-200 hover:bg-stone-50 dark:text-neutral-400 dark:ring-neutral-700 dark:hover:bg-neutral-800')}>
               {STATUS_LABEL[s]}
             </button>
           ))}
@@ -160,12 +160,12 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
                 strokeDasharray={C} strokeDashoffset={C * (1 - p.percent / 100)} />
             </svg>
             <div className="absolute inset-0 grid place-items-center text-center">
-              <div><div className="num text-[26px] leading-none font-bold">{Math.floor(p.percent)}<span className="text-base">%</span></div><div className="mt-1 text-[11px] text-stone-500">complete</div></div>
+              <div><div className="num text-[26px] leading-none font-bold">{Math.floor(p.percent)}<span className="text-base">%</span></div><div className="mt-1 text-[11px] text-stone-600 dark:text-neutral-400">complete</div></div>
             </div>
           </div>
           <dl className="grid flex-1 gap-3">
-            <div><dt className="text-[12px] font-medium text-stone-500 dark:text-neutral-400">Hours done</dt><dd className="num text-lg font-semibold">{formatMinutes(p.done)}</dd></div>
-            <div><dt className="text-[12px] font-medium text-stone-500 dark:text-neutral-400">Hours left</dt><dd className="num text-lg font-semibold">{formatMinutes(p.left)}</dd></div>
+            <div><dt className="text-[12px] font-medium text-stone-600 dark:text-neutral-400">Hours done</dt><dd className="num text-lg font-semibold">{formatMinutes(p.done)}</dd></div>
+            <div><dt className="text-[12px] font-medium text-stone-600 dark:text-neutral-400">Hours left</dt><dd className="num text-lg font-semibold">{formatMinutes(p.left)}</dd></div>
           </dl>
         </div>
         <div className="mt-4 flex items-center justify-between rounded-2xl bg-stone-50 px-4 py-3 text-sm dark:bg-neutral-800/60">
@@ -173,9 +173,9 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
             <span className="font-semibold text-brand-700 dark:text-brand-200">🎉 You've completed your {Math.round(profile.requiredMinutes / 60)} hours!</span>
           ) : (
             <>
-              <span className="text-stone-500 dark:text-neutral-400">Estimated finish</span>
+              <span className="text-stone-600 dark:text-neutral-400">Estimated finish</span>
               <span className="text-right"><b className="font-semibold">{p.finishDate ? prettyDate(p.finishDate) : '—'}</b>
-                <span className="block text-xs text-stone-500">about {workdaysLeft} work {workdaysLeft === 1 ? 'day' : 'days'} to go</span></span>
+                <span className="block text-xs text-stone-600 dark:text-neutral-400">about {workdaysLeft} work {workdaysLeft === 1 ? 'day' : 'days'} to go</span></span>
             </>
           )}
         </div>
@@ -183,14 +183,14 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
 
       {!install.standalone && !installHidden && (
         <div className="rise relative overflow-hidden rounded-3xl bg-brand-600 p-4 pr-12 text-white shadow-lg shadow-brand-600/20">
-          <button onClick={hideInstall} className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white" aria-label="Hide install tip">
+          <button onClick={hideInstall} className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-white hover:bg-white/10 hover:text-white" aria-label="Hide install tip">
             <Icon name="x" className="size-4" />
           </button>
           <div className="flex items-center gap-3">
             <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="download" /></span>
             <div>
               <p className="font-semibold">Install Oras on your phone</p>
-              <p className="text-sm text-white/80">{install.platform === 'ios' && install.iosBrowser === 'inapp' ? 'Open it in Safari first, then add it to your home screen.' : 'Opens like an app and works offline.'}</p>
+              <p className="text-sm text-white">{install.platform === 'ios' && install.iosBrowser === 'inapp' ? 'Open it in Safari first, then add it to your home screen.' : 'Opens like an app and works offline.'}</p>
             </div>
           </div>
           <button onClick={() => (install.canPrompt ? promptInstall() : setInstallOpen(true))} className="mt-3 w-full rounded-2xl bg-white py-2.5 text-[15px] font-semibold text-brand-700 transition active:scale-[0.98]">
@@ -209,7 +209,7 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
             <Icon name="alert" className="mt-0.5 size-5 shrink-0 text-amber-500" />
             <div className="flex-1">
               <p className="font-semibold">{flagged.length === 1 ? 'A day needs a fix' : `${flagged.length} days need a fix`}</p>
-              <p className="text-sm text-stone-500 dark:text-neutral-400">Missing time in or out. These aren't counted until fixed.</p>
+              <p className="text-sm text-stone-600 dark:text-neutral-400">Missing time in or out. These aren't counted until fixed.</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {flagged.slice(0, 4).map((d) => (
                   <button key={d} onClick={() => setEditing(d)} className="rounded-full bg-amber-50 px-3 py-1 text-[13px] font-semibold text-amber-900 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200">

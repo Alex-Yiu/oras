@@ -47,7 +47,7 @@ export function DTR({ profile, days }: { profile: Profile; days: Day[] }) {
       <header className="no-print flex items-end justify-between px-1 pt-2">
         <div>
           <h1 className="text-[28px] font-bold tracking-tight">DTR</h1>
-          <p className="text-sm text-stone-500 dark:text-neutral-400">Print it or save as PDF, then have it signed.</p>
+          <p className="text-sm text-stone-600 dark:text-neutral-400">Print it or save as PDF, then have it signed.</p>
         </div>
         <Button variant="primary" className="min-h-10 rounded-full pr-4 pl-3" onClick={() => window.print()}>
           <Icon name="print" className="size-4" /> Print
@@ -81,7 +81,7 @@ export function DTR({ profile, days }: { profile: Profile; days: Day[] }) {
               <Cs48 profile={profile} rows={rows} month={month} />
             </article>
           </Scaled>
-          <p className="no-print px-1 text-xs text-stone-500 dark:text-neutral-400">
+          <p className="no-print px-1 text-xs text-stone-600 dark:text-neutral-400">
             {copies === '2'
               ? 'Prints 2 copies side by side on one page, like the official Civil Service Form No. 48.'
               : 'Prints 1 copy, larger, on its own page.'}

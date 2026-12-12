@@ -1,0 +1,61 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-brand-50: oklch(97% 0.02 170);
+  --color-brand-100: oklch(94% 0.045 170);
+  --color-brand-200: oklch(88% 0.08 170);
+  --color-brand-400: oklch(72% 0.13 170);
+  --color-brand-500: oklch(63% 0.13 170);
+  --color-brand-600: oklch(54% 0.12 172);
+  --color-brand-700: oklch(46% 0.1 174);
+  --color-brand-900: oklch(30% 0.06 176);
+  --color-ink: oklch(23% 0.015 250);
+}
+
+:root {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root { min-height: 100%; }
+body { overflow-x: clip; }
+body {
+  @apply bg-stone-100 text-ink antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  font-feature-settings: 'cv11', 'ss01', 'tnum';
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+input[type='time']::-webkit-calendar-picker-indicator,
+input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.5; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.22s ease-out both; }
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+.sheet { animation: sheet 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.fade { animation: fade 0.2s ease-out both; }
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes cal-in-r { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes cal-in-l { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.cal-in-r { animation: cal-in-r 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.cal-in-l { animation: cal-in-l 0.24s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } 100% { opacity: 1; transform: none; } }
+.pop { animation: pop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .sheet, .fade, .pulse-dot, .cal-in-r, .cal-in-l, .pop { animation: none; }
+}
+
+/* ---------- Printing: only the DTR sheet ---------- */
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .dtr-sheet { box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: none !important; transform: none !important; zoom: 1 !important; }
+}
+.print-only { display: none; }

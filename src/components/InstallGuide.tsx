@@ -10,6 +10,9 @@ function ShareGlyph({ className = 'size-4' }: { className?: string }) {
     </svg>
   )
 }
+function ChevronDown() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="size-3.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+}
 function Kbd({ children }: { children: React.ReactNode }) {
   return <span className="inline-flex items-center gap-1 rounded-lg bg-stone-100 px-1.5 py-0.5 text-[13px] font-semibold text-ink dark:bg-neutral-800 dark:text-white">{children}</span>
 }
@@ -78,10 +81,11 @@ export function InstallGuide({ compact }: { compact?: boolean }) {
   const steps: React.ReactNode[] =
     platform === 'ios' && iosBrowser === 'other' ? [
       <>Tap the <Kbd><ShareGlyph className="size-3.5" />Share</Kbd> button in the address bar (top or bottom of the screen).</>,
-      <>Tap <Kbd>Add to Home Screen</Kbd> (you may need to tap <Kbd>More</Kbd> first), then <Kbd>Add</Kbd>.</>,
+      <>Tap <Kbd><ChevronDown />View More</Kbd> (or <Kbd>More</Kbd>) if you don't see it, then <Kbd>Add to Home Screen</Kbd> and <Kbd>Add</Kbd>.</>,
     ] : platform === 'ios' ? [
-      <>Tap the <Kbd><ShareGlyph className="size-3.5" />Share</Kbd> button: at the bottom of the screen, or next to the address bar.</>,
-      <>Scroll down and tap <Kbd>Add to Home Screen</Kbd>, then <Kbd>Add</Kbd>.</>,
+      <>Tap the <Kbd><ShareGlyph className="size-3.5" />Share</Kbd> button. If you don't see it, tap <Kbd>⋯</Kbd> at the bottom of Safari first.</>,
+      <>In the row with <i>Copy</i> and <i>Add to Bookmarks</i>, tap <Kbd><ChevronDown />View More</Kbd>.</>,
+      <>Tap <Kbd>Add to Home Screen</Kbd>, then <Kbd>Add</Kbd>.</>,
     ] : platform === 'android' ? [
       <>Tap the <Kbd>⋮</Kbd> menu at the top right of Chrome (or the menu of your browser).</>,
       <>Tap <Kbd>Install app</Kbd> or <Kbd>Add to Home screen</Kbd>.</>,

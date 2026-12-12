@@ -190,7 +190,7 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
             <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="download" /></span>
             <div>
               <p className="font-semibold">Install Oras on your phone</p>
-              <p className="text-sm text-white/80">Opens like an app and works offline.</p>
+              <p className="text-sm text-white/80">{install.platform === 'ios' && install.iosBrowser === 'inapp' ? 'Open it in Safari first, then add it to your home screen.' : 'Opens like an app and works offline.'}</p>
             </div>
           </div>
           <button onClick={() => (install.canPrompt ? promptInstall() : setInstallOpen(true))} className="mt-3 w-full rounded-2xl bg-white py-2.5 text-[15px] font-semibold text-brand-700 transition active:scale-[0.98]">

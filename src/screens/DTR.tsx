@@ -27,16 +27,7 @@ export function DTR({ profile, days }: { profile: Profile; days: Day[] }) {
   const [month, setMonth] = useState(localDate().slice(0, 7))
   const [format, setFormat] = useState<Format>(() => load('dtr-format', 'cs48'))
   const [paper, setPaper] = useState<Paper>(() => load('dtr-paper', 'a4'))
-  const wrap = useRef<HTMLDivElement>(null)
-  const [zoom, setZoom] = useState(1)
-  const sheetW = 760
-  useEffect(() => {
-    const el = wrap.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setZoom(Math.min(1, el.clientWidth / sheetW)))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
+  const [copies, setCopies] = useState<'2' | '1'>(() => load('dtr-copies', '2'))
 
   const byDate = new Map(days.map((d) => [d.date, d]))
   const [y, m] = month.split('-').map(Number)
@@ -69,6 +60,10 @@ export function DTR({ profile, days }: { profile: Profile; days: Day[] }) {
             options={[{ value: 'cs48', label: 'CS Form 48' }, { value: 'summary', label: 'Hours summary' }]} />
           <Segmented<Paper> value={paper} onChange={(v) => { setPaper(v); save('dtr-paper', v) }}
             options={(Object.keys(PAPER) as Paper[]).map((p) => ({ value: p, label: PAPER[p].label }))} />
+          {format === 'cs48' && (
+            <Segmented<'2' | '1'> value={copies} onChange={(v) => { setCopies(v); save('dtr-copies', v) }}
+              options={[{ value: '2', label: '2 copies per page' }, { value: '1', label: '1 copy per page' }]} />
+          )}
         </div>
       </div>
       </div>
@@ -78,23 +73,70 @@ export function DTR({ profile, days }: { profile: Profile; days: Day[] }) {
         </p>
       )}
 
-      <div ref={wrap}>
-        <article style={{ zoom, width: sheetW }} className="dtr-sheet mx-auto rounded-xl bg-white p-6 text-black shadow-lg ring-1 ring-black/5">
-          {format === 'cs48' ? (
-            <div className="grid grid-cols-2 gap-8 print:gap-[8mm]">
+      {format === 'cs48' ? (
+        <>
+          {/* On screen: one copy, sized to fit the phone. */}
+          <Scaled width={420} className="no-print">
+            <article className="rounded-xl bg-white p-6 text-black shadow-lg ring-1 ring-black/5">
               <Cs48 profile={profile} rows={rows} month={month} />
-              <Cs48 profile={profile} rows={rows} month={month} />
-            </div>
-          ) : (
+            </article>
+          </Scaled>
+          <p className="no-print px-1 text-xs text-stone-500 dark:text-neutral-400">
+            {copies === '2'
+              ? 'Prints 2 copies side by side on one page, like the official Civil Service Form No. 48.'
+              : 'Prints 1 copy, larger, on its own page.'}
+          </p>
+          {/* On paper: 2 copies side by side, or 1 large copy. */}
+          <div className="print-only text-black">
+            {copies === '2' ? (
+              <div className="grid grid-cols-2 gap-[8mm]">
+                <Cs48 profile={profile} rows={rows} month={month} />
+                <Cs48 profile={profile} rows={rows} month={month} />
+              </div>
+            ) : (
+              <div className="cs48-single mx-auto"><Cs48 profile={profile} rows={rows} month={month} /></div>
+            )}
+          </div>
+        </>
+      ) : (
+        <Scaled width={760}>
+          <article className="dtr-sheet rounded-xl bg-white p-6 text-black shadow-lg ring-1 ring-black/5">
             <Summary profile={profile} rows={rows} month={month} days={days} n={n} />
-          )}
-        </article>
-      </div>
-      {format === 'cs48' && (
-        <p className="no-print px-1 text-xs text-stone-500 dark:text-neutral-400">
-          Two copies on one page, like the official Civil Service Form No. 48.
-        </p>
+          </article>
+        </Scaled>
       )}
+    </div>
+  )
+}
+
+/**
+ * Shows a fixed-width sheet shrunk to fit the screen. Uses transform: scale (works the same in
+ * Safari, Chrome and Firefox) and sets the outer height so the page doesn't leave a gap.
+ * When printing, the scaling is switched off and the sheet takes the page width.
+ */
+function Scaled({ width, children, className = '' }: { width: number; children: React.ReactNode; className?: string }) {
+  const outer = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  const [h, setH] = useState<number | undefined>(undefined)
+  useEffect(() => {
+    const o = outer.current, i = inner.current
+    if (!o || !i) return
+    const update = () => {
+      const s = Math.min(1, o.clientWidth / width)
+      setScale(s)
+      setH(i.offsetHeight * s)
+    }
+    const ro = new ResizeObserver(update)
+    ro.observe(o); ro.observe(i)
+    update()
+    return () => ro.disconnect()
+  }, [width])
+  return (
+    <div ref={outer} className={`scaled-outer ${className}`} style={{ height: h }}>
+      <div ref={inner} className="scaled-inner mx-auto" style={{ width, transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: 'top left' }}>
+        {children}
+      </div>
     </div>
   )
 }

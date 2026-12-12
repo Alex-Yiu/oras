@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Button, Icon, Logo, cx } from './ui'
 import { InstallGuide } from './InstallGuide'
+import { Confetti, PartyPopper } from './Confetti'
 import { isStandalone } from '../lib/install'
 
 export type TourTab = 'today' | 'log' | 'dtr' | 'settings'
@@ -36,6 +37,8 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
   const [rect, setRect] = useState<Rect | null>(null)
   const step = steps[i]
   const last = i === steps.length - 1
+  const [fire, setFire] = useState(0)
+  useEffect(() => { if (last) setFire((f) => f + 1) }, [last])
   const centered = !step.target || !rect
 
   const measure = useCallback(() => {
@@ -95,6 +98,7 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
 
   return (
     <div className="no-print fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={step.title}>
+      <Confetti fire={fire} />
       {/* dim + spotlight hole */}
       {centered ? (
         <div className="fade absolute inset-0 bg-neutral-950/65 backdrop-blur-[3px]" />
@@ -115,7 +119,10 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
         style={centered ? undefined : cardStyle}
       >
         {i === 0 ? <Logo small className="mb-4" /> : last ? (
-          <div className="mb-4 grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-200"><Icon name="check" className="size-6" /></div>
+          <button type="button" onClick={() => setFire((f) => f + 1)} aria-label="Celebrate again"
+            className="mb-3 grid size-16 place-items-center rounded-3xl bg-amber-50 transition active:scale-90 dark:bg-amber-400/10">
+            <PartyPopper className="size-11" />
+          </button>
         ) : (
           <p className="mb-1.5 text-[12px] font-semibold text-brand-700 dark:text-brand-400">Step {i} of {steps.length - 2}</p>
         )}

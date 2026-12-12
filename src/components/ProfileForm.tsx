@@ -21,7 +21,7 @@ export function AboutFields({ p, set }: { p: Profile; set: (p: Profile) => void 
       <Field label="Your full name"><Input value={p.name} onChange={f('name')} placeholder="e.g. Juan Dela Cruz" autoComplete="name" /></Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="School"><Input value={p.school} onChange={f('school')} placeholder="Your school" /></Field>
-        <Field label="Course"><Input value={p.course} onChange={f('course')} placeholder="Your course" /></Field>
+        <Field label="Course/Program"><Input value={p.course} onChange={f('course')} placeholder="Your course or program" /></Field>
       </div>
       <Field label="Host office / company"><Input value={p.hostOffice} onChange={f('hostOffice')} placeholder="Company or office you train at" /></Field>
       <Field label="Supervisor"><Input value={p.supervisor} onChange={f('supervisor')} placeholder="Who signs your DTR" /></Field>

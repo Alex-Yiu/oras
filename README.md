@@ -28,7 +28,7 @@ Deploy: push to GitHub, import the repo on Vercel (framework: Vite, output: `dis
 | Month log as a list or calendar, with Edited / Needs fix / In progress / Make-up day badges | `src/screens/Log.tsx` |
 | Printable DTR in **Civil Service Form No. 48** layout (one clear copy on screen; prints 2 copies per page or 1 copy per page, undertime columns, SATURDAY/SUNDAY rows, VERIFIED block), or an "Hours summary" layout with totals. A4, Letter or Long (8.5×13) paper, always one page | `src/screens/DTR.tsx` |
 | Backup/restore as versioned JSON (shares to Drive/Messenger on phones), 7-day backup reminder, persistent-storage request | `src/screens/Settings.tsx`, `src/lib/db.ts` |
-| Installable PWA, works offline. One-tap **Install** button where the browser allows it (Android/desktop), step-by-step Share → Add to Home Screen guide on iPhone, and an "Open in Safari" button when opened inside Messenger/Facebook (their built-in browsers cannot install apps); install banner on Today, install step in the tour | `src/lib/install.ts`, `src/components/InstallGuide.tsx` |
+| Installable PWA, works offline. One-tap **Install** button where the browser allows it (Android/desktop), step-by-step Share → Add to Home Screen guide on iPhone, and, when opened inside Messenger/Facebook (whose built-in browsers cannot install apps), steps to open it in Safari with a Copy link button; install banner on Today, install step in the tour | `src/lib/install.ts`, `src/components/InstallGuide.tsx` |
 | Light mode by default, Dark mode switch on Today and in Settings | `src/lib/theme.ts` |
 | Link preview for Messenger/Facebook/Viber (`public/og.png`), using the Vercel domain at build time | `index.html`, `vite.config.ts` |
 

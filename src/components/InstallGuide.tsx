@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { inAppName, promptInstall, safariLink, useInstall } from '../lib/install'
+import { inAppName, promptInstall, useInstall } from '../lib/install'
 import { Button, Icon, cx } from './ui'
 
 /** The iOS "Share" glyph, so students recognise the button they need to tap. */
@@ -35,12 +35,7 @@ function OpenInSafari({ inApp, compact }: { inApp: boolean; compact?: boolean })
           You opened Oras inside <b>{app}</b>. Its built-in browser can't add apps to your home screen, so open Oras in <b>Safari</b> first.
         </p>
       )}
-      <a href={safariLink(url)}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 text-[15px] font-semibold text-white shadow-sm transition hover:bg-brand-700 active:scale-[0.98]">
-        <Icon name="compass" className="size-5" /> Open in Safari
-      </a>
       <div>
-        <p className="mb-2 text-xs font-semibold text-stone-400 uppercase">If nothing happens</p>
         <ol className="space-y-2.5 text-[14px] leading-relaxed text-stone-600 dark:text-neutral-300">
           {inApp && (
             <li className="flex gap-3"><Num n={1} /><span className="pt-0.5">Tap <Kbd>⋯</Kbd> at the top or bottom right of the screen, then <Kbd>Open in external browser</Kbd> or <Kbd>Open in Safari</Kbd>.</span></li>
@@ -114,11 +109,6 @@ export function InstallGuide({ compact }: { compact?: boolean }) {
           ))}
         </ol>
       </div>
-      {platform === 'ios' && iosBrowser === 'other' && (
-        <p className="text-[13px] text-stone-500 dark:text-neutral-400">
-          Don't see it? <a href={safariLink(location.origin + '/')} className="font-semibold text-brand-700 underline underline-offset-2 dark:text-brand-400">Open Oras in Safari</a> and add it from there.
-        </p>
-      )}
       {!compact && (
         <p className="text-xs text-stone-500 dark:text-neutral-400">
           Installed, Oras opens like a normal app and works without internet or load.

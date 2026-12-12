@@ -43,11 +43,6 @@ export function inAppName(ua = navigator.userAgent): string {
   if (/GSA\//.test(ua)) return 'the Google app'
   return 'this app'
 }
-/** Unofficial link format that asks iOS to open the page in Safari (works on iOS 15, 17, 18+; not iOS 16). */
-export function safariLink(url = location.href): string {
-  return 'x-safari-' + url
-}
-
 export function isStandalone(): boolean {
   return installed || window.matchMedia?.('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
 }

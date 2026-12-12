@@ -151,6 +151,7 @@ const paths: Record<string, string> = {
   calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
   sparkle: 'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z',
+  download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   wand: 'M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5',
 }
 export function Icon({ name, className = 'size-5' }: { name: keyof typeof paths | string; className?: string }) {
@@ -170,7 +171,7 @@ export function Logo({ className, small }: { className?: string; small?: boolean
           <circle cx="12" cy="12" r="7.5" /><path d="M12 8.2V12l2.6 1.6" />
         </svg>
       </span>
-      <span className={cx('font-extrabold tracking-[-0.04em]', small ? 'text-xl' : 'text-[30px]')}>oras</span>
+      <span className={cx('font-extrabold tracking-[-0.035em]', small ? 'text-xl' : 'text-[30px]')}>Oras</span>
     </div>
   )
 }

@@ -3,26 +3,19 @@ import { db, exportBackup, importBackup, requestPersistentStorage, wipeAll, APP_
 import { countRules, formatMinutes, localDate, prettyDate, scheduledDayMinutes } from '../lib/hours'
 import type { Meta, Profile } from '../lib/types'
 import { AboutFields, HoursFields } from '../components/ProfileForm'
-import { Button, Card, Icon, Sheet, Toast } from '../components/ui'
+import { Button, Card, Icon, Segmented, Sheet, Toast } from '../components/ui'
+import { InstallGuide } from '../components/InstallGuide'
+import { useTheme } from '../lib/theme'
 
-interface InstallPrompt extends Event { prompt: () => Promise<void> }
-let deferredInstall: InstallPrompt | null = null
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e as InstallPrompt })
 
 export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: Profile; meta: Meta; dayCount: number; onReplayTour: () => void }) {
   const [sheet, setSheet] = useState<'about' | 'hours' | null>(null)
   const [draft, setDraft] = useState(profile)
   const [persisted, setPersisted] = useState<boolean | null>(null)
   const [toast, setToast] = useState<string | null>(null)
-  const [installable, setInstallable] = useState(!!deferredInstall)
-  const standalone = window.matchMedia?.('(display-mode: standalone)').matches
+  const [theme, setTheme] = useTheme()
 
   useEffect(() => { navigator.storage?.persisted?.().then(setPersisted).catch(() => setPersisted(null)) }, [])
-  useEffect(() => {
-    const h = () => setInstallable(true)
-    window.addEventListener('beforeinstallprompt', h)
-    return () => window.removeEventListener('beforeinstallprompt', h)
-  }, [])
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(null), 3500) }
 
   const open = (s: 'about' | 'hours') => { setDraft(profile); setSheet(s) }
@@ -58,6 +51,26 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
         <Row icon="sparkle" title="Replay app tour" sub="A 30-second walkthrough of how Oras works" onClick={onReplayTour} />
       </Card>
 
+      <Card tour="install">
+        <div className="mb-4 flex items-start gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><Icon name="download" /></span>
+          <div className="flex-1">
+            <h2 className="font-semibold">Install Oras on your phone</h2>
+            <p className="text-sm text-stone-500 dark:text-neutral-400">Opens like an app from your home screen and works offline.</p>
+          </div>
+        </div>
+        <InstallGuide />
+      </Card>
+
+      <Card>
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-stone-100 text-stone-600 dark:bg-neutral-800 dark:text-neutral-300"><Icon name={theme === 'dark' ? 'moon' : 'sun'} /></span>
+          <h2 className="flex-1 font-semibold">Appearance</h2>
+          <Segmented<'light' | 'dark'> value={theme} onChange={setTheme} className="w-44"
+            options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+        </div>
+      </Card>
+
       <Card tour="backup">
         <div className="flex items-start gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-600 dark:bg-sky-950/40"><Icon name="cloud" /></span>
@@ -89,15 +102,6 @@ export function Settings({ profile, meta, dayCount, onReplayTour }: { profile: P
           </div>
         </div>
         {!persisted && <Button className="w-full" onClick={async () => setPersisted(await requestPersistentStorage())}>Protect my data</Button>}
-        {!standalone && (
-          <div className="rounded-2xl bg-stone-50 p-4 text-sm text-stone-600 dark:bg-neutral-800/60 dark:text-neutral-300">
-            <b className="block font-semibold text-ink dark:text-white">Install on your phone</b>
-            Works offline from your home screen.{' '}
-            {installable
-              ? <button className="font-semibold text-brand-700 dark:text-brand-400" onClick={() => deferredInstall?.prompt()}>Install now</button>
-              : <>On iPhone: Share → <i>Add to Home Screen</i>. On Android: menu ⋮ → <i>Install app</i>.</>}
-          </div>
-        )}
       </Card>
 
       <div className="flex items-center justify-between px-2 text-xs text-stone-400">

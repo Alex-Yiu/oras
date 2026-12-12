@@ -18,14 +18,14 @@ export function AboutFields({ p, set }: { p: Profile; set: (p: Profile) => void 
   const f = (k: keyof Profile) => (e: React.ChangeEvent<HTMLInputElement>) => set({ ...p, [k]: e.target.value })
   return (
     <div className="space-y-4">
-      <Field label="Your full name"><Input value={p.name} onChange={f('name')} placeholder="Juan Dela Cruz" autoComplete="name" /></Field>
+      <Field label="Your full name"><Input value={p.name} onChange={f('name')} placeholder="e.g. Juan Dela Cruz" autoComplete="name" /></Field>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="School"><Input value={p.school} onChange={f('school')} placeholder="FSUU" /></Field>
-        <Field label="Course"><Input value={p.course} onChange={f('course')} placeholder="BSIT" /></Field>
+        <Field label="School"><Input value={p.school} onChange={f('school')} placeholder="Your school" /></Field>
+        <Field label="Course"><Input value={p.course} onChange={f('course')} placeholder="Your course" /></Field>
       </div>
-      <Field label="Host office / company"><Input value={p.hostOffice} onChange={f('hostOffice')} placeholder="Office of Civil Defense" /></Field>
-      <Field label="Supervisor"><Input value={p.supervisor} onChange={f('supervisor')} placeholder="Name of who signs your DTR" /></Field>
-      <Field label="Supervisor's position"><Input value={p.supervisorTitle ?? ''} onChange={f('supervisorTitle')} placeholder="Head, Administrative Section" /></Field>
+      <Field label="Host office / company"><Input value={p.hostOffice} onChange={f('hostOffice')} placeholder="Company or office you train at" /></Field>
+      <Field label="Supervisor"><Input value={p.supervisor} onChange={f('supervisor')} placeholder="Who signs your DTR" /></Field>
+      <Field label="Supervisor's position"><Input value={p.supervisorTitle ?? ''} onChange={f('supervisorTitle')} placeholder="e.g. HR Manager" /></Field>
     </div>
   )
 }
@@ -62,7 +62,7 @@ export function HoursFields({ p, set }: { p: Profile; set: (p: Profile) => void 
               <span className="mb-1 block text-[12px] font-semibold text-stone-500 dark:text-neutral-400">{k === 'am' ? 'Morning' : 'Afternoon'}</span>
               <div className="grid grid-cols-2 gap-2">
                 {(['Start', 'End'] as const).map((se) => (
-                  <div key={se} className="relative">
+                  <div key={se} className="relative min-w-0 overflow-hidden rounded-2xl">
                     <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-400">{se === 'Start' ? 'From' : 'To'}</span>
                     <Input type="time" className="bg-white! pt-4 dark:bg-neutral-900!" value={toHHMM(s[`${k}${se}`])} onChange={time(`${k}${se}`)} aria-label={`${k === 'am' ? 'Morning' : 'Afternoon'} ${se === 'Start' ? 'from' : 'to'}`} />
                   </div>

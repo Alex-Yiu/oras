@@ -78,7 +78,7 @@ export function DayEditor({ date, profile, onClose, allowDate = false }: {
                   {(['In', 'Out'] as const).map((io) => {
                     const key = `${k}${io}` as (typeof timeKeys)[number]
                     return (
-                      <div key={io} className="relative">
+                      <div key={io} className="relative min-w-0 overflow-hidden rounded-2xl">
                         <span className="pointer-events-none absolute top-1.5 left-4 text-[11px] font-medium text-stone-400">Time {io.toLowerCase()}</span>
                         <Input type="time" className="pt-4" value={toHHMM(draft[key])}
                           onChange={(e) => setDraft({ ...draft, [key]: fromHHMM(e.target.value) })} />
@@ -97,7 +97,7 @@ export function DayEditor({ date, profile, onClose, allowDate = false }: {
         <Field label="What did you work on? (optional)" hint="Handy later for your weekly accomplishment report.">
           <textarea value={draft.note} onChange={(e) => setDraft({ ...draft, note: e.target.value })} rows={2}
             className="block w-full resize-none rounded-2xl bg-stone-100 px-4 py-3 text-[16px] outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 dark:bg-neutral-800 dark:focus:bg-neutral-900"
-            placeholder="e.g. Encoded incident reports, fixed office printer" />
+            placeholder="e.g. Encoded records, helped at the front desk" />
         </Field>
 
         {result.flags.length > 0 && (

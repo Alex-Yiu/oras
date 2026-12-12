@@ -28,7 +28,9 @@ Deploy: push to GitHub, import the repo on Vercel (framework: Vite, output: `dis
 | Month log as a list or calendar, with Edited / Needs fix / In progress / Make-up day badges | `src/screens/Log.tsx` |
 | Printable DTR in **Civil Service Form No. 48** layout (two copies per page, undertime columns, SATURDAY/SUNDAY rows, VERIFIED block), or an "Hours summary" layout with totals. A4, Letter or Long (8.5×13) paper, always one page | `src/screens/DTR.tsx` |
 | Backup/restore as versioned JSON (shares to Drive/Messenger on phones), 7-day backup reminder, persistent-storage request | `src/screens/Settings.tsx`, `src/lib/db.ts` |
-| Installable PWA, works offline, light + dark mode | `vite.config.ts` |
+| Installable PWA, works offline. One-tap **Install** button where the browser allows it (Android/desktop), step-by-step Share → Add to Home Screen guide on iPhone; install banner on Today, install step in the tour | `src/lib/install.ts`, `src/components/InstallGuide.tsx` |
+| Light mode by default, Dark mode switch on Today and in Settings | `src/lib/theme.ts` |
+| Link preview for Messenger/Facebook/Viber (`public/og.png`), using the Vercel domain at build time | `index.html`, `vite.config.ts` |
 
 ## The hours rules (`src/lib/hours.ts`)
 

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Button, Icon, Logo, cx } from './ui'
+import { InstallGuide } from './InstallGuide'
+import { isStandalone } from '../lib/install'
 
 export type TourTab = 'today' | 'log' | 'dtr' | 'settings'
 interface Step {
@@ -8,6 +10,8 @@ interface Step {
   target?: string
   title: string
   body: string
+  /** show the install guide inside the card */
+  install?: boolean
 }
 
 export const TOUR_STEPS: Step[] = [
@@ -19,16 +23,19 @@ export const TOUR_STEPS: Step[] = [
   { tab: 'log', target: 'log', title: 'Forgot to tap? Fix it here', body: 'See your days as a list or a calendar. Tap any day to edit it, or use Add day for days you wrote on paper. Times you type in are marked Edited.' },
   { tab: 'dtr', target: 'dtr', title: 'Print your DTR', body: 'Pick the month and paper size, then tap Print. Your Civil Service Form No. 48 is filled in and ready to sign.' },
   { tab: 'settings', target: 'backup', title: 'Back up every week', body: 'Your hours are saved only on this phone. Save a backup to Google Drive or Messenger so a lost phone never means lost hours.' },
+  { tab: 'today', install: true, title: 'Install Oras on your phone', body: 'Add it to your home screen so it opens like a normal app, even without internet or load.' },
   { tab: 'today', title: 'You’re all set!', body: 'Tap Time in when you arrive. You can replay this tour anytime in Settings.' },
 ]
 
 interface Rect { top: number; left: number; width: number; height: number }
 
 export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose: () => void }) {
+  // Already installed? Skip the install step.
+  const [steps] = useState(() => TOUR_STEPS.filter((s) => !(s.install && isStandalone())))
   const [i, setI] = useState(0)
   const [rect, setRect] = useState<Rect | null>(null)
-  const step = TOUR_STEPS[i]
-  const last = i === TOUR_STEPS.length - 1
+  const step = steps[i]
+  const last = i === steps.length - 1
   const centered = !step.target || !rect
 
   const measure = useCallback(() => {
@@ -103,17 +110,18 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
 
       <div
         key={i}
-        className={cx('pop absolute inset-x-4 mx-auto max-w-sm rounded-[26px] bg-white p-5 shadow-2xl dark:bg-neutral-900',
+        className={cx('pop absolute inset-x-4 mx-auto max-h-[88dvh] max-w-sm overflow-y-auto rounded-[26px] bg-white p-5 shadow-2xl dark:bg-neutral-900',
           centered && 'top-1/2 -translate-y-1/2')}
         style={centered ? undefined : cardStyle}
       >
         {i === 0 ? <Logo small className="mb-4" /> : last ? (
           <div className="mb-4 grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-200"><Icon name="check" className="size-6" /></div>
         ) : (
-          <p className="mb-1.5 text-[12px] font-semibold text-brand-700 dark:text-brand-400">Step {i} of {TOUR_STEPS.length - 2}</p>
+          <p className="mb-1.5 text-[12px] font-semibold text-brand-700 dark:text-brand-400">Step {i} of {steps.length - 2}</p>
         )}
         <h2 className="text-[19px] leading-snug font-bold tracking-tight">{step.title}</h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600 dark:text-neutral-300">{step.body}</p>
+        {step.install && <div className="mt-4"><InstallGuide compact /></div>}
 
         <div className="mt-5 flex items-center gap-2">
           {!last && (
@@ -123,7 +131,7 @@ export function Tour({ onTab, onClose }: { onTab: (t: TourTab) => void; onClose:
           )}
           {last && <span className="mr-auto" />}
           <div className="mr-1 hidden gap-1 min-[400px]:flex" aria-hidden="true">
-            {TOUR_STEPS.map((_, j) => <span key={j} className={cx('h-1.5 rounded-full transition-all', j === i ? 'w-4 bg-brand-600' : 'w-1.5 bg-stone-200 dark:bg-neutral-700')} />)}
+            {steps.map((_, j) => <span key={j} className={cx('h-1.5 rounded-full transition-all', j === i ? 'w-4 bg-brand-600' : 'w-1.5 bg-stone-200 dark:bg-neutral-700')} />)}
           </div>
           {i > 0 && !last && (
             <button onClick={back} className="grid size-11 place-items-center rounded-2xl bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-neutral-800 dark:text-neutral-300" aria-label="Back">

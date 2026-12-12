@@ -7,7 +7,10 @@ import {
 import type { Day, DayStatus, Meta, Profile, Schedule } from '../lib/types'
 import { STATUS_LABEL, ZERO_STATUSES } from '../lib/types'
 import { DayEditor } from '../components/DayEditor'
-import { Card, Icon, Toast, cx } from '../components/ui'
+import { Card, Icon, Sheet, Toast, cx } from '../components/ui'
+import { InstallGuide } from '../components/InstallGuide'
+import { promptInstall, useInstall } from '../lib/install'
+import { useTheme } from '../lib/theme'
 
 type Slot = 'amIn' | 'amOut' | 'pmIn' | 'pmOut'
 const SLOT_LABEL: Record<Slot, string> = { amIn: 'Time in', amOut: 'Time out', pmIn: 'Time in', pmOut: 'Time out' }
@@ -32,6 +35,11 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
   const now = nowMinutes(clock)
 
   const [editing, setEditing] = useState<string | null>(null)
+  const [theme, setTheme] = useTheme()
+  const install = useInstall()
+  const [installOpen, setInstallOpen] = useState(false)
+  const [installHidden, setInstallHidden] = useState(() => { try { return localStorage.getItem('oras-install-hidden') === '1' } catch { return false } })
+  const hideInstall = () => { setInstallHidden(true); try { localStorage.setItem('oras-install-hidden', '1') } catch { /* ignore */ } }
   const [toast, setToast] = useState<{ msg: string; undo?: Day | null } | null>(null)
   const toastTimer = useRef<number | undefined>(undefined)
   const showToast = (msg: string, undo?: Day | null) => {
@@ -78,9 +86,15 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
 
   return (
     <div className="space-y-4">
-      <header className="rise px-1 pt-2">
-        <p className="text-sm font-medium text-stone-500 dark:text-neutral-400">{prettyDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-        <h1 className="text-[28px] font-bold tracking-tight">{greeting(now)}, {profile.name.split(' ')[0]}</h1>
+      <header className="rise flex items-start gap-3 px-1 pt-2">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium text-stone-500 dark:text-neutral-400">{prettyDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+          <h1 className="text-[28px] font-bold tracking-tight">{greeting(now)}, {profile.name.split(' ')[0]}</h1>
+        </div>
+        <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="mt-1 grid size-11 shrink-0 place-items-center rounded-full bg-white text-stone-600 shadow-sm ring-1 ring-black/5 transition active:scale-90 dark:bg-neutral-900 dark:text-neutral-300 dark:ring-white/10">
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="size-5" />
+        </button>
       </header>
 
       {/* Clock card */}
@@ -166,6 +180,27 @@ export function Today({ profile, days, meta, goTo }: { profile: Profile; days: D
           )}
         </div>
       </Card>
+
+      {!install.standalone && !installHidden && (
+        <div className="rise relative overflow-hidden rounded-3xl bg-brand-600 p-4 pr-12 text-white shadow-lg shadow-brand-600/20">
+          <button onClick={hideInstall} className="absolute top-3 right-3 grid size-8 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white" aria-label="Hide install tip">
+            <Icon name="x" className="size-4" />
+          </button>
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="download" /></span>
+            <div>
+              <p className="font-semibold">Install Oras on your phone</p>
+              <p className="text-sm text-white/80">Opens like an app and works offline.</p>
+            </div>
+          </div>
+          <button onClick={() => (install.canPrompt ? promptInstall() : setInstallOpen(true))} className="mt-3 w-full rounded-2xl bg-white py-2.5 text-[15px] font-semibold text-brand-700 transition active:scale-[0.98]">
+            {install.canPrompt ? 'Install now' : 'Show me how'}
+          </button>
+        </div>
+      )}
+      <Sheet open={installOpen} onClose={() => setInstallOpen(false)} title="Install Oras">
+        <InstallGuide />
+      </Sheet>
 
       {/* Attention */}
       {flagged.length > 0 && (

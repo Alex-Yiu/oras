@@ -1,6 +1,9 @@
 @import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
+/* Dark mode follows the student's choice (a .dark class on <html>), not the phone setting. Light is default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --color-brand-50: oklch(97% 0.02 170);
@@ -15,9 +18,10 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   -webkit-tap-highlight-color: transparent;
 }
+:root.dark { color-scheme: dark; }
 
 html, body, #root { min-height: 100%; }
 body { overflow-x: clip; }
@@ -27,6 +31,16 @@ body {
 }
 
 .num { font-variant-numeric: tabular-nums; }
+
+/* iPhone Safari gives date/time inputs a fixed minimum width, which makes them overflow narrow boxes. */
+input[type='time'], input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+input[type='time']::-webkit-date-and-time-value,
+input[type='date']::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
 
 input[type='time']::-webkit-calendar-picker-indicator,
 input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.5; }
